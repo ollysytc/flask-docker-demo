@@ -1,0 +1,9 @@
+services:
+  web:
+    image: python:3.10-slim
+    working_dir: /app
+    volumes:
+      - .:/app              # монтируем текущую папку внутрь контейнера
+    ports:
+      - "5000:5000"
+    command: sh -c "pip install --no-cache-dir -r requirements.txt && python -m flask run --reload"
